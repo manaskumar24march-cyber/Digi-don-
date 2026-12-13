@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" />
+  <title>DIGI DON — Cyber Cafe & Service Network</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141419;
+      --surface-2: #1c1c24;
+      --border: #2c2c38;
+      --red: #e52521;
+      --red-dark: #9e1411;
+      --orange: #ff5b24;
+      --text: #f4f4f6;
+      --muted: #a0a0b0;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+    header {
+      background: linear-gradient(180deg, #17171f 0%, #101015 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box { width: 46px; height: 46px; flex-shrink: 0; }
+    .brand-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; color: #fff; }
+    .w-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(229, 37, 33, 0.16); border: 1px solid rgba(229, 37, 33, 0.5);
+      color: #ff7b78; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    }
+    .w-badge span {
+      background: var(--red); color: #fff; font-weight: 900; width: 15px; height: 15px;
+      display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.65rem;
+    }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .nav-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 16px; }
+    .hero {
+      background: linear-gradient(135deg, #1b1216 0%, #14141c 100%);
+      border: 1px solid #351c20; border-radius: 14px; padding: 22px; margin-bottom: 22px;
+    }
+    .hero h2 { font-size: 1.45rem; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .secure-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .srv-item {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .srv-item.selected { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+    .srv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .srv-name { font-weight: 700; font-size: 0.95rem; }
+    .price-tag { background: rgba(229,37,33,0.18); color: #ff807d; font-weight: 800; font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; }
+    .srv-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+    .srv-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); }
+    .btn {
+      background: var(--red); color: #fff; border: none; padding: 8px 12px; border-radius: 7px;
+      font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .btn:hover { background: #c91e1a; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%; background: #0f0f14; border: 1px solid var(--border); color: #fff;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+    .hidden { display: none !important; }
+    .alert { padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; margin-top: 10px; }
+    .alert-ok { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.45); color: #86efac; }
+    .alert-err { background: rgba(229,37,33,0.15); border: 1px solid rgba(229,37,33,0.5); color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .b-pending { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .b-done { background: rgba(34,197,94,0.18); color: #86efac; }
+    .lock-box { max-width: 420px; margin: 24px auto; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-box">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="DIGI DON Logo">
+          <defs>
+            <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5b24"/>
+              <stop offset="55%" stop-color="#e52521"/>
+              <stop offset="100%" stop-color="#8f110e"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 10 L71 26 L86 16 L81 36 L39 36 L34 16 L49 26 Z" fill="url(#ddGrad)"/>
+          <path d="M12 34 L48 52 L60 66 L72 52 L108 34 L94 64 L74 68 L60 84 L46 68 L26 64 Z" fill="url(#ddGrad)" stroke="#ffffff" stroke-width="2"/>
+          <path d="M36 68 L48 74 L48 94 L60 106 L72 94 L72 74 L84 68 L82 98 L60 114 L38 98 Z" fill="#181820" stroke="#e52521" stroke-width="3"/>
+          <circle cx="44" cy="48" r="2.5" fill="#fff"/>
+          <circle cx="76" cy="48" r="2.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <h1>DIGI DON</h1>
+          <span class="w-badge"><span>W</span> Vomoany</span>
+        </div>
+        <div class="brand-sub">Cyber Cafe &amp; Service Network • Master Owner: <strong>Manas kumar</strong> (Rank 10)</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" id="tab-customer" onclick="switchView('customer')">Customer View</button>
+      <button class="nav-btn" id="tab-staff" onclick="switchView('staff')">Staff Panel</button>
+      <button class="nav-btn" id="tab-owner" onclick="switchView('owner')">Owner Panel</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- CUSTOMER VIEW -->
+    <section id="view-customer">
+      <div class="hero">
+        <h2>Welcome to DIGI DON Cyber Cafe Network</h2>
+        <p>Submit your service request directly. Protected local mode active—no URL data leaks, no external tracking, and zero sign-in required.</p>
+        <div class="secure-pill">🔒 HTTPS-Ready Protected Mode • Strict Session Lock Active</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span>Available Cyber Cafe Services</span><span style="font-size:0.78rem;color:var(--muted)" id="srv-count">6 Services</span></h3>
+          <div class="services-grid" id="services-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Submit Service Order</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Your submission goes straight to the operations queue. Internal staff data remains protected.</p>
+          <form id="order-form">
+            <div class="form-group">
+              <label>Selected Service</label>
+              <select id="f-service" required></select>
+            </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="f-name" maxlength="60" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" id="f-phone" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label>Document / Request Note</label>
+              <textarea id="f-note" rows="2" maxlength="180" placeholder="Optional details (e.g., PAN correction, printout count)"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width:100%;padding:11px;">Submit Order Request</button>
+          </form>
+          <div id="order-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIN LOCK GATE -->
+    <section id="view-lock" class="hidden">
+      <div class="card lock-box">
+        <h3 style="justify-content:center;margin-bottom:6px;" id="lock-title">Restricted Access</h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;" id="lock-desc">Enter authorized PIN to unlock this panel.</p>
+        <div class="form-group">
+          <input type="password" id="pin-input" maxlength="8" placeholder="Enter PIN" autocomplete="off" />
+        </div>
+        <button class="btn" style="width:100%;padding:10px;" onclick="verifyPin()">Unlock Panel</button>
+        <div id="lock-msg"></div>
+      </div>
+    </section>
+
+    <!-- STAFF PANEL -->
+    <section id="view-staff" class="hidden">
+      <div class="card">
+        <h3>
+          <span>Staff Operations Queue (Masked Contact Protection)</span>
+          <button class="btn btn-outline" onclick="lockAll()">Lock Panel</button>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="staff-orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER PANEL -->
+    <section id="view-owner" class="hidden">
+      <div class="card" style="margin-bottom:18px;">
+        <h3>
+          <span>Master Owner Control — Manas kumar (Rank 10)</span>
+          <button class="btn btn-outline" onclick="lockAll()">Lock Panel</button>
+        </h3>
+        <p style="font-size:0.82rem;color:var(--muted);">Full order ledger and 10-tier cyber cafe network hierarchy.</p>
+        <div style="overflow-x:auto;margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Service</th>
+                <th>Note</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="owner-orders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>DIGI DON 10-Rank Hierarchy</h3>
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Role Title</th><th>Authority</th></tr>
+          </thead>
+          <tbody id="ranks-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const OWNER_PIN = "1010";
+    const STAFF_PIN = "2026";
+    let pendingTarget = null;
+    let failedAttempts = 0;
+    let lockUntil = 0;
+
+    const services = [
+      { id: "pan", name: "PAN Card Services", price: "₹250", tat: "24 - 48 Hrs", desc: "New PAN application, correction, reprint & Aadhaar-PAN linking assistance." },
+      { id: "aadhaar", name: "Aadhaar & PVC Print", price: "₹150", tat: "Same Day", desc: "PVC card order assistance, address/document checklist & status updates." },
+      { id: "income", name: "Caste / Income / Residence", price: "₹180", tat: "3 - 7 Days", desc: "State portal certificate application, scanning & acknowledgment print." },
+      { id: "exam", name: "Online Exam & Job Forms", price: "₹120", tat: "Instant", desc: "SSC, Railway, State exam forms, photo/signature resize & fee receipt." },
+      { id: "passport", name: "Passport & Ticket Booking", price: "₹300", tat: "Same Day", desc: "Passport appointment scheduling & IRCTC/flight ticket print assistance." },
+      { id: "print", name: "Lamination & Urgent Print", price: "₹50", tat: "15 Mins", desc: "High-speed laser printouts, color scanning, PDF merge & lamination." }
+    ];
+
+    const ranks = [
+      { r: 10, title: "Master Owner (Manas kumar)", auth: "Full System, Ledger, Staff & Security Control" },
+      { r: 9, title: "Network Co-Director", auth: "Multi-Branch Audit & Policy Oversight" },
+      { r: 8, title: "Regional Operations Head", auth: "Branch Escalations & SLA Review" },
+      { r: 7, title: "Senior Cyber Manager", auth: "Daily Cash & Order Reconciliation" },
+      { r: 6, title: "Compliance & Verification Lead", auth: "KYC & Document Quality Check" },
+      { r: 5, title: "Senior Form Specialist", auth: "Government & Exam Portal Submissions" },
+      { r: 4, title: "Desk Operations Executive", auth: "Order Processing & Status Updates" },
+      { r: 3, title: "Print & Scan Associate", auth: "Document Digitization & Lamination" },
+      { r: 2, title: "Front-Desk Support", auth: "Customer Intake & Token Queue" },
+      { r: 1, title: "Trainee Operator", auth: "Assisted Counter Support" }
+    ];
+
+    const STORAGE_KEY = "digidon_secure_orders_v1";
+    const defaultOrders = [
+      { id: "ORD-101", customer: "Khushi / Aryan Singh", phone: "9876543210", service: "PAN Card Services", note: "Priority verification", status: "Pending" }
+    ];
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s]));
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultOrders));
+          return [...defaultOrders];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...defaultOrders];
+      }
+    }
+
+    function saveOrders(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function maskPhone(p) {
+      const s = String(p || "");
+      return s.length >= 4 ? "XXXXXX" + s.slice(-4) : "Hidden";
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("services-list");
+      const sel = document.getElementById("f-service");
+      grid.innerHTML = "";
+      sel.innerHTML = "";
+      services.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        opt.textContent = `${s.name} (${s.price})`;
+        sel.appendChild(opt);
+
+        const div = document.createElement("div");
+        div.className = "srv-item" + (idx === 0 ? " selected" : "");
+        div.innerHTML = `
+          <div>
+            <div class="srv-top"><span class="srv-name">${esc(s.name)}</span><span class="price-tag">${esc(s.price)}</span></div>
+            <p class="srv-desc" style="margin-top:6px;">${esc(s.desc)}</p>
+          </div>
+          <div class="srv-foot">
+            <span>TAT: ${esc(s.tat)}</span>
+            <button type="button" class="btn" onclick="selectService('${esc(s.name)}', this)">Select</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function selectService(name, btn) {
+      document.getElementById("f-service").value = name;
+      document.querySelectorAll(".srv-item").forEach(el => el.classList.remove("selected"));
+      btn.closest(".srv-item").classList.add("selected");
+      document.getElementById("f-name").focus();
+    }
+
+    function switchView(target) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + target).classList.add("active");
+      ["view-customer", "view-lock", "view-staff", "view-owner"].forEach(id => document.getElementById(id).classList.add("hidden"));
+
+      if (target === "customer") {
+        pendingTarget = null;
+        document.getElementById("view-customer").classList.remove("hidden");
+        return;
+      }
+      pendingTarget = target;
+      document.getElementById("pin-input").value = "";
+      document.getElementById("lock-msg").innerHTML = "";
+      document.getElementById("lock-title").textContent = target === "owner" ? "Master Owner PIN Required" : "Staff Panel PIN Required";
+      document.getElementById("lock-desc").textContent = target === "owner"
+        ? "Enter Rank 10 Master Owner PIN to view full ledger."
+        : "Enter Staff PIN to access masked operations queue.";
+      document.getElementById("view-lock").classList.remove("hidden");
+      document.getElementById("pin-input").focus();
+    }
+
+    function verifyPin() {
+      const now = Date.now();
+      const msg = document.getElementById("lock-msg");
+      if (now < lockUntil) {
+        const secs = Math.ceil((lockUntil - now) / 1000);
+        msg.innerHTML = `<div class="alert alert-err">Too many attempts. Try again in ${secs}s.</div>`;
+        return;
+      }
+      const val = document.getElementById("pin-input").value.trim();
+      const expected = pendingTarget === "owner" ? OWNER_PIN : STAFF_PIN;
+      if (val === expected) {
+        failedAttempts = 0;
+        document.getElementById("view-lock").classList.add("hidden");
+        if (pendingTarget === "staff") {
+          renderStaff();
+          document.getElementById("view-staff").classList.remove("hidden");
+        } else if (pendingTarget === "owner") {
+          renderOwner();
+          document.getElementById("view-owner").classList.remove("hidden");
+        }
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 3) {
+          lockUntil = Date.now() + 30000;
+          failedAttempts = 0;
+          msg.innerHTML = `<div class="alert alert-err">Locked for 30 seconds due to invalid PIN attempts.</div>`;
+        } else {
+          msg.innerHTML = `<div class="alert alert-err">Invalid PIN. Please try again.</div>`;
+        }
+      }
+    }
+
+    function lockAll() {
+      pendingTarget = null;
+      switchView("customer");
+    }
+
+    function renderStaff() {
+      const orders = loadOrders();
+      const tbody = document.getElementById("staff-orders");
+      tbody.innerHTML = orders.map((o, idx) => `
+        <tr>
+          <td><strong>${esc(o.id)}</strong></td>
+          <td>${esc(o.customer)}</td>
+          <td>${esc(maskPhone(o.phone))}</td>
+          <td>${esc(o.service)}</td>
+          <td><span class="badge ${o.status === 'Completed' ? 'b-done' : 'b-pending'}">${esc(o.status)}</span></td>
+          <td><button class="btn" onclick="toggleOrder(${idx})">${o.status === 'Completed' ? 'Reopen' : 'Mark Done'}</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderOwner() {
+      const orders = loadOrders();
+      document.getElementById("owner-orders").innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${esc(o.id)}</strong></td>
+          <td>${esc(o.customer)}</td>
+          <td>${esc(o.phone)}</td>
+          <td>${esc(o.service)}</td>
+          <td>${esc(o.note || "-")}</td>
+          <td><span class="badge ${o.status === 'Completed' ? 'b-done' : 'b-pending'}">${esc(o.status)}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("ranks-table").innerHTML = ranks.map(item => `
+        <tr>
+          <td><strong>Rank ${item.r}</strong></td>
+          <td>${esc(item.title)}</td>
+          <td>${esc(item.auth)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function toggleOrder(idx) {
+      const orders = loadOrders();
+      if (!orders[idx]) return;
+      orders[idx].status = orders[idx].status === "Completed" ? "Pending" : "Completed";
+      saveOrders(orders);
+      renderStaff();
+    }
+
+    document.getElementById("order-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const service = document.getElementById("f-service").value;
+      const note = document.getElementById("f-note").value.trim();
+      if (!name || !/^[0-9]{10}$/.test(phone)) return;
+
+      const orders = loadOrders();
+      const nextId = "ORD-" + (101 + orders.length);
+      orders.unshift({ id: nextId, customer: name, phone: phone, service: service, note: note, status: "Pending" });
+      saveOrders(orders);
+
+      this.reset();
+      document.getElementById("order-msg").innerHTML = `<div class="alert alert-ok">Order <strong>${esc(nextId)}</strong> submitted securely!</div>`;
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && pendingTarget) lockAll();
+    });
+
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+
+    renderServices();
+  </script>
+</body>
+</html>
